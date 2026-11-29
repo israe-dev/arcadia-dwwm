@@ -1,0 +1,133 @@
+/* Charte graphique Zoo Arcadia */
+:root {
+    --arcadia-forest: #244B3A;      /* Couleur principale : header, boutons primaires */
+    --arcadia-forest-dark: #1B392C; /* Variante foncée pour survol / contrastes */
+    --arcadia-sage: #D9E5D2;        /* Fonds doux, sections secondaires */
+    --arcadia-ochre: #E7A65A;       /* Accents, badges, détails chaleureux */
+    --arcadia-ivory: #F7F4EC;       /* Fond principal de page */
+    --arcadia-ink: #2D302B;         /* Texte principal (brun très foncé, plus doux que le noir) */
+    --arcadia-border: #DFDDD4;      /* Bordures discrètes */
+    --arcadia-surface: #FFFFFF;     /* Cartes posées sur fond ivoire ou sauge */
+}
+
+body {
+    background-color: var(--arcadia-ivory);
+    color: var(--arcadia-ink);
+    font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand {
+    font-family: 'Nunito', sans-serif;
+    color: var(--arcadia-ink);
+    font-weight: 700;
+}
+
+/* Barre de navigation vert forêt */
+.arcadia-navbar {
+    background-color: var(--arcadia-forest);
+    border-bottom: 3px solid var(--arcadia-ochre);
+}
+
+.arcadia-navbar .navbar-brand,
+.arcadia-navbar .nav-link {
+    color: var(--arcadia-ivory);
+}
+
+.arcadia-navbar .nav-link:hover,
+.arcadia-navbar .nav-link:focus,
+.arcadia-navbar .nav-link.active {
+    color: var(--arcadia-ochre);
+}
+
+.arcadia-logo-img {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+}
+
+.arcadia-logo-auth {
+    height: 64px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Sections et surfaces */
+.arcadia-section {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+}
+
+.arcadia-sage-band {
+    background-color: var(--arcadia-sage);
+    border-radius: 1rem;
+}
+
+.arcadia-card {
+    background-color: var(--arcadia-surface);
+    border: 1px solid var(--arcadia-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 14px rgba(36, 75, 58, 0.05);
+}
+
+/* Boutons et accents */
+.btn-arcadia-primary {
+    background-color: var(--arcadia-forest);
+    border-color: var(--arcadia-forest);
+    color: var(--arcadia-ivory);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+}
+
+.btn-arcadia-primary:hover,
+.btn-arcadia-primary:focus {
+    background-color: var(--arcadia-forest-dark);
+    border-color: var(--arcadia-forest-dark);
+    color: var(--arcadia-ivory);
+}
+
+.btn-arcadia-accent {
+    background-color: var(--arcadia-ochre);
+    border-color: var(--arcadia-ochre);
+    color: var(--arcadia-ink);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+}
+
+.btn-arcadia-accent:hover,
+.btn-arcadia-accent:focus {
+    background-color: #d99546;
+    border-color: #d99546;
+    color: var(--arcadia-ink);
+}
+
+.arcadia-badge-health {
+    background-color: var(--arcadia-sage);
+    color: var(--arcadia-forest);
+    font-weight: 700;
+    border-radius: 999px;
+}
+
+.arcadia-quote {
+    border-left: 4px solid var(--arcadia-ochre);
+    padding-left: 1rem;
+    margin: 0;
+}
+
+.arcadia-footer {
+    background-color: var(--arcadia-forest);
+    color: var(--arcadia-ivory);
+}
+
+/* Responsive mobile */
+@media (max-width: 576px) {
+    .arcadia-logo-img {
+        height: 34px;
+    }
+
+    .arcadia-section {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+}
