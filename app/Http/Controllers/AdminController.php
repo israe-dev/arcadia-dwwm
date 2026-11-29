@@ -15,9 +15,10 @@ use App\Services\AnimalViewCounterService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
-use RuntimeException;
 
 class AdminController extends Controller
 {
@@ -130,7 +131,6 @@ class AdminController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:150', Rule::unique('habitats', 'name')],
             'description' => ['nullable', 'string', 'max:1000'],
-            'image' => ['nullable', 'string', 'max:255', 'regex:/^(?!.*\.\.)[A-Za-z0-9._\/-]+$/'],
             'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'vet_comment' => ['nullable', 'string', 'max:1500'],
         ]);
@@ -146,7 +146,6 @@ class AdminController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:150', Rule::unique('habitats', 'name')->ignore($habitat->id)],
             'description' => ['nullable', 'string', 'max:1000'],
-            'image' => ['nullable', 'string', 'max:255', 'regex:/^(?!.*\.\.)[A-Za-z0-9._\/-]+$/'],
             'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'vet_comment' => ['nullable', 'string', 'max:1500'],
         ]);
@@ -182,7 +181,6 @@ class AdminController extends Controller
             ],
             'breed' => ['required', 'string', 'max:150'],
             'health_state' => ['required', 'string', 'max:150'],
-            'image' => ['nullable', 'string', 'max:255', 'regex:/^(?!.*\.\.)[A-Za-z0-9._\/-]+$/'],
             'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
@@ -206,7 +204,6 @@ class AdminController extends Controller
             ],
             'breed' => ['required', 'string', 'max:150'],
             'health_state' => ['required', 'string', 'max:150'],
-            'image' => ['nullable', 'string', 'max:255', 'regex:/^(?!.*\.\.)[A-Za-z0-9._\/-]+$/'],
             'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
@@ -235,13 +232,12 @@ class AdminController extends Controller
         unset($validated['image_file']);
 
         if ($upload instanceof UploadedFile) {
-            $path = $upload->store($directory, 'public');
+            $destination = public_path('images/'.$directory);
+            File::ensureDirectoryExists($destination);
 
-            if (!is_string($path)) {
-                throw new RuntimeException('Le stockage du fichier image a échoué.');
-            }
-
-            $validated['image'] = $path;
+            $filename = Str::uuid()->toString().'.'.$upload->extension();
+            $upload->move($destination, $filename);
+            $validated['image'] = $directory.'/'.$filename;
         }
 
         return $validated;

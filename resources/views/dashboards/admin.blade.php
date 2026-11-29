@@ -232,11 +232,7 @@
                         <input id="new_habitat_name" name="name" class="form-control" value="{{ old('name') }}" maxlength="150" required>
                     </div>
                     <div class="col-md-6">
-                        <label for="new_habitat_image" class="form-label">Image (chemin dans images/)</label>
-                        <input id="new_habitat_image" name="image" class="form-control" value="{{ old('image') }}" placeholder="habitats/savane.jpg" maxlength="255">
-                    </div>
-                    <div class="col-md-6">
-                        <label for="new_habitat_image_file" class="form-label">Ou charger une image</label>
+                        <label for="new_habitat_image_file" class="form-label">Image (facultatif)</label>
                         <input id="new_habitat_image_file" name="image_file" type="file" class="form-control" accept="image/jpeg,image/png,image/webp">
                     </div>
                     <div class="col-md-6">
@@ -286,11 +282,7 @@
                                         <input id="habitat_name_{{ $habitat->id }}" name="name" class="form-control" value="{{ $habitat->name }}" maxlength="150" required>
                                     </div>
                                     <div class="col-md-6">
-                                        <label for="habitat_image_{{ $habitat->id }}" class="form-label">Image (chemin dans images/)</label>
-                                        <input id="habitat_image_{{ $habitat->id }}" name="image" class="form-control" value="{{ $habitat->image }}" maxlength="255">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="habitat_image_file_{{ $habitat->id }}" class="form-label">Remplacer par un fichier</label>
+                                        <label for="habitat_image_file_{{ $habitat->id }}" class="form-label">Remplacer l’image (facultatif)</label>
                                         <input id="habitat_image_file_{{ $habitat->id }}" name="image_file" type="file" class="form-control" accept="image/jpeg,image/png,image/webp">
                                     </div>
                                     <div class="col-12">
@@ -341,11 +333,7 @@
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label for="new_animal_image" class="form-label">Image (chemin dans images/)</label>
-                        <input id="new_animal_image" name="image" class="form-control" value="{{ old('image') }}" placeholder="animals/simba.jpg" maxlength="255">
-                    </div>
-                    <div class="col-md-6">
-                        <label for="new_animal_image_file" class="form-label">Ou charger une image</label>
+                        <label for="new_animal_image_file" class="form-label">Image (facultatif)</label>
                         <input id="new_animal_image_file" name="image_file" type="file" class="form-control" accept="image/jpeg,image/png,image/webp">
                     </div>
                     <div class="col-12"><button type="submit" class="btn btn-arcadia-primary">Créer l’animal</button></div>
@@ -398,11 +386,7 @@
                                                     </select>
                                                 </div>
                                                 <div class="col-12">
-                                                    <label for="animal_image_{{ $animal->id }}" class="form-label">Image (chemin dans images/)</label>
-                                                    <input id="animal_image_{{ $animal->id }}" name="image" class="form-control form-control-sm" value="{{ $animal->image }}" maxlength="255">
-                                                </div>
-                                                <div class="col-12">
-                                                    <label for="animal_image_file_{{ $animal->id }}" class="form-label">Ou charger une image</label>
+                                                    <label for="animal_image_file_{{ $animal->id }}" class="form-label">Remplacer l’image (facultatif)</label>
                                                     <input id="animal_image_file_{{ $animal->id }}" name="image_file" type="file" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp">
                                                 </div>
                                                 <div class="col-12"><button type="submit" class="btn btn-arcadia-primary btn-sm">Enregistrer</button></div>

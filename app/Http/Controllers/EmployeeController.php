@@ -7,9 +7,9 @@ use App\Models\FoodConsumption;
 use App\Models\Review;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
-use RuntimeException;
 
 class EmployeeController extends Controller
 {
@@ -51,13 +51,13 @@ class EmployeeController extends Controller
             'image_file' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
-        $path = $validated['image_file']->store('uploads/animals', 'public');
+        $directory = 'uploads/animals';
+        $destination = public_path('images/'.$directory);
+        File::ensureDirectoryExists($destination);
 
-        if (!is_string($path)) {
-            throw new RuntimeException('Le stockage du fichier image a échoué.');
-        }
-
-        $animal->update(['image' => $path]);
+        $filename = Str::uuid()->toString().'.'.$validated['image_file']->extension();
+        $validated['image_file']->move($destination, $filename);
+        $animal->update(['image' => $directory.'/'.$filename]);
 
         return back()->with('status', 'Image de l’animal mise à jour. L’ancien fichier a été conservé.');
     }
