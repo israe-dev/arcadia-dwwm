@@ -41,6 +41,16 @@ h1, h2, h3, h4, h5, h6,
     color: var(--arcadia-ochre);
 }
 
+.arcadia-navbar .dropdown-menu {
+    border: 1px solid var(--arcadia-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.75rem 1.5rem rgba(27, 57, 44, 0.16);
+}
+
+.arcadia-navbar .dropdown-item:active {
+    background-color: var(--arcadia-forest);
+}
+
 .arcadia-logo-img {
     height: 42px;
     width: auto;
@@ -120,6 +130,187 @@ h1, h2, h3, h4, h5, h6,
     color: var(--arcadia-ivory);
 }
 
+.arcadia-footer a {
+    color: var(--arcadia-ochre);
+    text-decoration: none;
+}
+
+.arcadia-footer a:hover,
+.arcadia-footer a:focus {
+    color: var(--arcadia-ivory);
+    text-decoration: underline;
+}
+
+.arcadia-footer-heading {
+    color: var(--arcadia-ivory);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.arcadia-footer-bottom {
+    border-top: 1px solid rgba(247, 244, 236, 0.25);
+}
+
+.arcadia-hours-card {
+    border-top: 4px solid var(--arcadia-ochre);
+}
+
+.arcadia-hours-time {
+    color: var(--arcadia-forest);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+}
+
+.arcadia-carousel {
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background-color: var(--arcadia-forest-dark);
+}
+
+.arcadia-carousel .carousel-item {
+    height: clamp(22rem, 54vw, 35rem);
+}
+
+.arcadia-carousel-media,
+.arcadia-image-frame {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--arcadia-sage);
+}
+
+.arcadia-carousel-media {
+    position: absolute;
+    inset: 0;
+}
+
+.arcadia-carousel-image,
+.arcadia-image-cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.arcadia-carousel-image {
+    position: absolute;
+    inset: 0;
+}
+
+.arcadia-carousel-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    color: var(--arcadia-forest);
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 800;
+    text-align: center;
+}
+
+.arcadia-carousel-caption {
+    right: 12%;
+    bottom: 3.5rem;
+    left: 10%;
+    z-index: 2;
+    max-width: 46rem;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(90deg, rgba(27, 57, 44, 0.88), rgba(27, 57, 44, 0.12));
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.arcadia-carousel-caption h1,
+.arcadia-carousel-caption p {
+    color: var(--arcadia-ivory);
+}
+
+.arcadia-image-frame .arcadia-image-placeholder {
+    position: absolute;
+    inset: 0;
+}
+
+.arcadia-image-placeholder {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background-color: var(--arcadia-sage);
+    color: var(--arcadia-forest);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    text-align: center;
+}
+
+.arcadia-image-placeholder[hidden] {
+    display: none !important;
+}
+
+.arcadia-home-hero {
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(231, 166, 90, 0.3), transparent 28%),
+        linear-gradient(125deg, var(--arcadia-forest), var(--arcadia-forest-dark));
+    border-radius: 1.25rem;
+    color: var(--arcadia-ivory);
+}
+
+.arcadia-home-hero h1,
+.arcadia-home-hero p {
+    color: inherit;
+}
+
+.arcadia-animal-image {
+    height: 190px;
+}
+
+.arcadia-detail-image {
+    height: clamp(18rem, 40vw, 26rem);
+    max-height: 420px;
+}
+
+.arcadia-habitat-image {
+    height: 170px;
+}
+
+.arcadia-admin-slide-image {
+    width: 100%;
+    height: 13rem;
+    object-fit: cover;
+}
+
+.arcadia-admin-image {
+    height: 9rem;
+}
+
+.arcadia-admin-thumbnail {
+    width: 4.5rem;
+    height: 4.5rem;
+}
+
+.arcadia-employee-image {
+    height: 11rem;
+}
+
+.arcadia-filter-panel {
+    background-color: var(--arcadia-sage);
+    border: 1px solid var(--arcadia-border);
+    border-radius: 0.75rem;
+}
+
+.arcadia-section-heading {
+    border-left: 4px solid var(--arcadia-ochre);
+    padding-left: 0.9rem;
+}
+
+.arcadia-feedback:empty {
+    display: none;
+}
+
+.arcadia-review-card {
+    height: 100%;
+}
+
 /* Responsive mobile */
 @media (max-width: 576px) {
     .arcadia-logo-img {
@@ -129,5 +320,24 @@ h1, h2, h3, h4, h5, h6,
     .arcadia-section {
         padding-top: 1.5rem;
         padding-bottom: 1.5rem;
+    }
+
+    .arcadia-home-hero {
+        border-radius: 0.75rem;
+    }
+
+    .arcadia-carousel {
+        border-radius: 0.75rem;
+    }
+
+    .arcadia-carousel .carousel-item {
+        height: 25rem;
+    }
+
+    .arcadia-carousel-caption {
+        right: 8%;
+        bottom: 2.75rem;
+        left: 8%;
+        padding: 1rem;
     }
 }

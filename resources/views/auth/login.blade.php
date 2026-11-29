@@ -11,32 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/arcadia.css') }}">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark arcadia-navbar">
-            <div class="container">
-                <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-                    <img
-                        src="{{ asset('images/logo-arcadia-ivoire.png') }}"
-                        alt="Zoo Arcadia"
-                        class="arcadia-logo-img"
-                    >
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Basculer la navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="mainNav">
-                    <ul class="navbar-nav ms-auto gap-2">
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('home') }}">Accueil</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="{{ route('login') }}">Connexion</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+    @include('partials.zoo-navbar')
 
     <main class="container arcadia-section">
         <div class="row justify-content-center">
@@ -68,7 +43,7 @@
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ Route::has('login.post') ? route('login.post') : (Route::has('login.store') ? route('login.store') : url('/login')) }}">
+                   <form method="POST" action="{{ route('login.submit') }}">
                         @csrf
 
                         <div class="mb-3">
@@ -105,7 +80,7 @@
                     </form>
 
                     <div class="text-center mt-4">
-                        <a href="{{ route('home') }}" class="text-decoration-none small" style="color: var(--arcadia-forest);">
+                        <a href="{{ route('home') }}" class="text-decoration-none small link-success">
                             &larr; Retour à l'accueil public
                         </a>
                     </div>
@@ -114,6 +89,8 @@
         </div>
     </main>
 
+    @include('partials.zoo-footer')
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @vite('resources/js/app.js')
 </body>
 </html>

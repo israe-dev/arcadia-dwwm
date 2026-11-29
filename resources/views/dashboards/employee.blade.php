@@ -11,40 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/arcadia.css') }}">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark arcadia-navbar">
-            <div class="container">
-                <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-                    <img
-                        src="{{ asset('images/logo-arcadia-ivoire.png') }}"
-                        alt="Zoo Arcadia"
-                        class="arcadia-logo-img"
-                    >
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Basculer la navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="mainNav">
-                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('home') }}">Accueil public</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="{{ route('employee.dashboard') }}">Espace Employé</a>
-                        </li>
-                        <li class="nav-item">
-                            <form method="POST" action="{{ route('logout') }}" class="d-inline">
-                                @csrf
-                                <button type="submit" class="btn btn-arcadia-accent btn-sm">
-                                    Déconnexion
-                                </button>
-                            </form>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+    @include('partials.zoo-navbar')
 
     <main class="container arcadia-section">
         <div class="mb-4">
@@ -68,6 +35,44 @@
             </div>
         @endif
 
+        <section class="arcadia-card p-4 mb-4">
+            <h2 class="h4 mb-1">Visuels des animaux</h2>
+            <p class="text-muted">Chargez une photo JPG, PNG ou WebP (5 Mo maximum). Les images précédentes sont conservées.</p>
+            <div class="row g-3">
+                @forelse (($animals ?? collect()) as $animal)
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <article class="border rounded-3 p-3 h-100">
+                            @if ($animal->image_available)
+                                <div class="arcadia-image-frame arcadia-employee-image mb-3">
+                                    <img src="{{ $animal->image_url }}" alt="{{ $animal->name }}" class="arcadia-image-cover" data-image-fallback>
+                                    <div class="arcadia-image-placeholder" data-image-placeholder hidden aria-hidden="true">Visuel indisponible</div>
+                                </div>
+                            @else
+                                <div class="arcadia-image-placeholder arcadia-employee-image rounded-3 mb-3" role="img" aria-label="Visuel de {{ $animal->name }} indisponible">{{ $animal->name }}</div>
+                            @endif
+                            <h3 class="h6">{{ $animal->name }} <span class="text-muted fw-normal">— {{ $animal->habitat->name ?? 'Habitat non renseigné' }}</span></h3>
+                            <form method="POST" action="{{ route('employee.animals.image.update', $animal) }}" enctype="multipart/form-data">
+                                @csrf
+                                @method('PATCH')
+                                <label for="employee_animal_image_{{ $animal->id }}" class="form-label small">Choisir une nouvelle image</label>
+                                <input
+                                    id="employee_animal_image_{{ $animal->id }}"
+                                    name="image_file"
+                                    type="file"
+                                    class="form-control form-control-sm"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    required
+                                >
+                                <button type="submit" class="btn btn-arcadia-primary btn-sm mt-2">Mettre à jour l’image</button>
+                            </form>
+                        </article>
+                    </div>
+                @empty
+                    <div class="col-12"><p class="text-muted mb-0">Aucun animal disponible.</p></div>
+                @endforelse
+            </div>
+        </section>
+
         <div class="row g-4 mb-4">
             <div class="col-lg-6">
                 <section class="arcadia-card p-4 h-100">
@@ -88,27 +93,29 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="food" class="form-label fw-bold">Aliment proposé</label>
+                            <label for="food_name" class="form-label fw-bold">Aliment proposé</label>
                             <input
                                 type="text"
-                                id="food"
-                                name="food"
-                                value="{{ old('food') }}"
+                                id="food_name"
+                                name="food_name"
+                                value="{{ old('food_name') }}"
                                 class="form-control"
                                 placeholder="Ex. : Viande rouge, Fruits frais, Granulés"
+                                maxlength="150"
                                 required
                             >
                         </div>
 
                         <div class="mb-3">
-                            <label for="quantity" class="form-label fw-bold">Quantité</label>
+                            <label for="quantity_grams" class="form-label fw-bold">Quantité (grammes)</label>
                             <input
-                                type="text"
-                                id="quantity"
-                                name="quantity"
-                                value="{{ old('quantity') }}"
+                                type="number"
+                                id="quantity_grams"
+                                name="quantity_grams"
+                                value="{{ old('quantity_grams') }}"
                                 class="form-control"
-                                placeholder="Ex. : 4.5 kg, 2 seaux"
+                                min="1"
+                                max="100000"
                                 required
                             >
                         </div>
@@ -121,6 +128,7 @@
                                 name="consumed_at"
                                 value="{{ old('consumed_at', now()->format('Y-m-d\TH:i')) }}"
                                 class="form-control"
+                                required
                             >
                         </div>
 
@@ -142,19 +150,21 @@
                                     <th>Aliment</th>
                                     <th>Quantité</th>
                                     <th>Date</th>
+                                    <th>Employé</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse (($consumptions ?? collect()) as $consumption)
+                                @forelse (($recentConsumptions ?? collect()) as $consumption)
                                     <tr>
                                         <td><strong>{{ $consumption->animal->name ?? 'Animal' }}</strong></td>
-                                        <td>{{ $consumption->food ?? $consumption->food_type ?? '—' }}</td>
-                                        <td>{{ $consumption->quantity ?? '—' }}</td>
-                                        <td>{{ $consumption->consumed_at ?? $consumption->created_at ?? '—' }}</td>
+                                        <td>{{ $consumption->food_name }}</td>
+                                        <td>{{ number_format($consumption->quantity_grams, 0, ',', ' ') }} g</td>
+                                        <td>{{ $consumption->consumed_at?->format('d/m/Y H:i') }}</td>
+                                        <td>{{ $consumption->employee->name ?? '—' }}</td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4" class="text-muted">Aucune consommation enregistrée pour le moment.</td>
+                                        <td colspan="5" class="text-muted">Aucune consommation enregistrée pour le moment.</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -172,23 +182,32 @@
                         <tr>
                             <th>Auteur</th>
                             <th>Commentaire</th>
-                            <th>Statut</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse (($reviews ?? collect()) as $review)
+                        @forelse (($pendingReviews ?? collect()) as $review)
                             <tr>
-                                <td><strong>{{ $review->author_name ?? $review->pseudo ?? 'Visiteur' }}</strong></td>
-                                <td>{{ $review->comment ?? $review->message ?? '' }}</td>
+                                <td><strong>{{ $review->pseudo }}</strong></td>
+                                <td>{{ $review->comment }}</td>
                                 <td>
-                                    <span class="badge arcadia-badge-health px-3 py-2">
-                                        {{ $review->status ?? ($review->is_approved ? 'Validé' : 'En attente') }}
-                                    </span>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <form method="POST" action="{{ route('employee.reviews.approve', $review) }}">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="btn btn-arcadia-primary btn-sm">Approuver</button>
+                                        </form>
+                                        <form method="POST" action="{{ route('employee.reviews.reject', $review) }}" data-confirm="Retirer définitivement cet avis ?">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">Rejeter</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="3" class="text-muted">Aucun avis visiteur à afficher.</td>
+                                <td colspan="3" class="text-muted">Aucun avis en attente de modération.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -197,6 +216,8 @@
         </section>
     </main>
 
+    @include('partials.zoo-footer')
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @vite('resources/js/app.js')
 </body>
 </html>

@@ -11,40 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/arcadia.css') }}">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark arcadia-navbar">
-            <div class="container">
-                <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-                    <img
-                        src="{{ asset('images/logo-arcadia-ivoire.png') }}"
-                        alt="Zoo Arcadia"
-                        class="arcadia-logo-img"
-                    >
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Basculer la navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="mainNav">
-                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('home') }}">Accueil public</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="{{ route('vet.dashboard') }}">Espace Vétérinaire</a>
-                        </li>
-                        <li class="nav-item">
-                            <form method="POST" action="{{ route('logout') }}" class="d-inline">
-                                @csrf
-                                <button type="submit" class="btn btn-arcadia-accent btn-sm">
-                                    Déconnexion
-                                </button>
-                            </form>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+    @include('partials.zoo-navbar')
 
     <main class="container arcadia-section">
         <div class="mb-4">
@@ -88,12 +55,12 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="health_status" class="form-label fw-bold">État de santé</label>
+                            <label for="animal_state" class="form-label fw-bold">État de santé</label>
                             <input
                                 type="text"
-                                id="health_status"
-                                name="health_status"
-                                value="{{ old('health_status') }}"
+                                id="animal_state"
+                                name="animal_state"
+                                value="{{ old('animal_state') }}"
                                 class="form-control"
                                 placeholder="Ex. : Bon état, Surveillance légère"
                                 required
@@ -108,7 +75,34 @@
                                 name="visit_date"
                                 value="{{ old('visit_date', date('Y-m-d')) }}"
                                 class="form-control"
+                                required
                             >
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-8 mb-3">
+                                <label for="proposed_food" class="form-label fw-bold">Alimentation proposée</label>
+                                <input
+                                    type="text"
+                                    id="proposed_food"
+                                    name="proposed_food"
+                                    value="{{ old('proposed_food') }}"
+                                    class="form-control"
+                                    maxlength="150"
+                                >
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="food_grams" class="form-label fw-bold">Quantité (g)</label>
+                                <input
+                                    type="number"
+                                    id="food_grams"
+                                    name="food_grams"
+                                    value="{{ old('food_grams') }}"
+                                    class="form-control"
+                                    min="0"
+                                    max="100000"
+                                >
+                            </div>
                         </div>
 
                         <div class="mb-3">
@@ -144,10 +138,12 @@
                                 <input
                                     type="text"
                                     id="habitat_comment_{{ $habitat->id }}"
-                                    name="veterinary_comment"
-                                    value="{{ old('veterinary_comment', $habitat->veterinary_comment ?? $habitat->avis_veterinaire ?? '') }}"
+                                        name="vet_comment"
+                                        value="{{ old('vet_comment', $habitat->vet_comment) }}"
                                     class="form-control"
                                     placeholder="Avis vétérinaire sur l'habitat"
+                                        maxlength="1500"
+                                        required
                                 >
                                 <button type="submit" class="btn btn-arcadia-accent">
                                     Mettre à jour
@@ -179,14 +175,19 @@
                             <tr>
                                 <td><strong>{{ $animal->name }}</strong></td>
                                 <td>{{ $animal->habitat->name ?? '—' }}</td>
-                                <td>
-                                    <span class="badge arcadia-badge-health px-3 py-2">
-                                        {{ $animal->health_status ?? $animal->etat ?? 'Non renseigné' }}
-                                    </span>
-                                </td>
+                                <td><span class="badge arcadia-badge-health px-3 py-2">{{ $animal->health_state ?: 'Non renseigné' }}</span></td>
                                 <td>
                                     @if ($latestReport)
-                                        {{ $latestReport->details ?? $latestReport->notes ?? $latestReport->health_status ?? 'Rapport enregistré' }}
+                                        <div><strong>{{ $latestReport->visit_date?->format('d/m/Y') }}</strong> · {{ $latestReport->animal_state }}</div>
+                                        @if ($latestReport->proposed_food || $latestReport->food_grams !== null)
+                                            <div class="small text-muted">
+                                                Alimentation : {{ $latestReport->proposed_food ?? 'Non précisée' }}
+                                                @if ($latestReport->food_grams !== null) ({{ $latestReport->food_grams }} g) @endif
+                                            </div>
+                                        @endif
+                                        @if ($latestReport->details)
+                                            <p class="small mb-0 mt-1">{{ $latestReport->details }}</p>
+                                        @endif
                                     @else
                                         <span class="text-muted">Aucun rapport</span>
                                     @endif
@@ -203,6 +204,8 @@
         </section>
     </main>
 
+    @include('partials.zoo-footer')
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @vite('resources/js/app.js')
 </body>
 </html>
